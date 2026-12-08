@@ -1,0 +1,19 @@
+{
+  "/api/**": {
+    "target": "https://localhost:7189",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/parties-hub": {
+    "target": "https://localhost:7189",
+    "secure": false,
+    "changeOrigin": true,
+    "ws": true
+  },
+  "/parties-hub/**": {
+    "target": "https://localhost:7189",
+    "secure": false,
+    "changeOrigin": true,
+    "ws": true
+  }
+}

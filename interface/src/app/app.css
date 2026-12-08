@@ -1,0 +1,637 @@
+
+/* Mise en page générale */
+main {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 25px;
+  font-family: Arial, sans-serif;
+  color: #503b29;
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3 {
+  color: #65452f;
+}
+
+/* En-tête */
+.entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+  .entete h1 {
+    font-size: 38px;
+    margin: 0;
+  }
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Boutons */
+button {
+  padding: 11px 16px;
+  background-color: #65452f;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+  button:hover:not(:disabled) {
+    background-color: #49301f;
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  button:focus-visible {
+    outline: 3px solid #bd9566;
+    outline-offset: 3px;
+  }
+
+/* Boutons secondaires */
+.secondaire {
+  background-color: #eee3d5;
+  color: #65452f;
+}
+
+  .secondaire:hover:not(:disabled) {
+    background-color: #dfcfba;
+  }
+
+/* Bouton abandonner */
+.abandonner {
+  background-color: #a43527;
+}
+
+  .abandonner:hover:not(:disabled) {
+    background-color: #85291e;
+  }
+
+/* Champs */
+input {
+  display: block;
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #c7b49c;
+  border-radius: 7px;
+  background-color: white;
+  font-family: inherit;
+  font-size: 15px;
+  color: #503b29;
+  box-sizing: border-box;
+}
+
+  input:focus {
+    outline: 2px solid #a77e53;
+    outline-offset: 1px;
+  }
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Panneaux */
+.panneau {
+  padding: 24px;
+  background-color: #f8efe4;
+  border: 1px solid #dfcfba;
+  border-radius: 12px;
+}
+
+/* Messages d'erreur */
+.erreur {
+  padding: 14px;
+  margin-bottom: 20px;
+  background-color: #fce7e0;
+  color: #a43527;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+/* Page d'accueil */
+.accueil-page {
+  overflow: hidden;
+  background-color: #e6d3bd;
+  border: 1px solid #c7ad90;
+  border-radius: 17px;
+}
+
+/* Bannière marron */
+.accueil-banniere {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 14px;
+  min-height: 145px;
+  padding: 32px;
+  background-color: #65452f;
+  color: white;
+}
+
+  .accueil-banniere h2 {
+    margin: 0;
+    color: white;
+    font-size: 36px;
+    font-weight: bold;
+  }
+
+  .accueil-banniere p {
+    margin: 0;
+    color: #fff2d9;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+/* Contenu de l'accueil */
+.accueil-contenu {
+  padding: 25px;
+  background-color: #e6d3bd;
+}
+
+.titre-modes {
+  margin: 0 0 20px;
+  font-size: 25px;
+  color: #65452f;
+}
+
+/* Trois cartes de sélection */
+.choix-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mode-carte {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+  min-height: 135px;
+  padding: 18px;
+  background-color: #f8efe4;
+  color: #65452f;
+  border: 1px solid #c8ab8b;
+  border-radius: 13px;
+  text-align: left;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+  .mode-carte:hover:not(:disabled),
+  .mode-carte.selectionne {
+    background-color: #efdfcc;
+    color: #65452f;
+    border-color: #8e6543;
+  }
+
+.mode-icone {
+  display: block;
+  font-size: 26px;
+  line-height: 1;
+  color: #65452f;
+}
+
+.mode-carte strong {
+  font-size: 17px;
+}
+
+.mode-carte small {
+  color: #806a55;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Formulaire du mode sélectionné */
+.formulaire-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 500px;
+  margin: 20px auto 0;
+  padding: 22px;
+  background-color: #f8efe4;
+  border: 1px solid #c8ab8b;
+  border-radius: 12px;
+}
+
+  .formulaire-mode h3 {
+    margin: 0 0 7px;
+    font-size: 21px;
+    color: #65452f;
+  }
+
+  .formulaire-mode label {
+    margin-bottom: -4px;
+  }
+
+  .formulaire-mode input {
+    margin-bottom: 5px;
+  }
+
+  .formulaire-mode button {
+    margin-top: 8px;
+    padding: 13px;
+    font-weight: bold;
+  }
+
+/* Section rejoindre une partie */
+.rejoindre-zone {
+  margin-top: 16px;
+  padding: 17px;
+  background-color: #efe2d1;
+  border: 1px solid #c8ab8b;
+  border-radius: 13px;
+}
+
+.rejoindre-entete {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  color: #65452f;
+  border: none;
+  text-align: left;
+}
+
+  .rejoindre-entete:hover:not(:disabled) {
+    background: transparent;
+    color: #65452f;
+  }
+
+  .rejoindre-entete strong {
+    font-size: 17px;
+  }
+
+  .rejoindre-entete span {
+    color: #806a55;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+/* Formulaire pour rejoindre */
+.formulaire-rejoindre {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #d8c5ae;
+}
+
+  .formulaire-rejoindre button {
+    margin-top: 8px;
+    padding: 13px;
+  }
+
+/* Parties à reprendre */
+.accueil-reprises {
+  margin-bottom: 26px;
+  padding: 20px;
+  background-color: #efe2d1;
+  border: 1px solid #c8ab8b;
+  border-radius: 12px;
+}
+
+  .accueil-reprises h2 {
+    margin: 0 0 15px;
+    font-size: 22px;
+  }
+
+.reprises-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.carte-reprise {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  width: 100%;
+  padding: 14px;
+  background-color: #f8efe4;
+  color: #65452f;
+  border: 1px solid #c8ab8b;
+  border-radius: 8px;
+  text-align: left;
+}
+
+  .carte-reprise:hover:not(:disabled) {
+    background-color: #efdfcc;
+  }
+
+  .carte-reprise span {
+    font-size: 13px;
+    font-weight: bold;
+  }
+
+/* Écran de jeu */
+.jeu {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.zone-plateau {
+  min-width: 0;
+}
+
+/* Informations des joueurs */
+.joueurs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+  .joueurs div {
+    padding: 14px;
+    background-color: #f8efe4;
+    border: 1px solid #dfcfba;
+    border-radius: 9px;
+    overflow-wrap: anywhere;
+  }
+
+  .joueurs .actif {
+    background-color: #efdfcc;
+    border-color: #a77e53;
+  }
+
+  .joueurs strong {
+    display: block;
+    color: #65452f;
+    margin-bottom: 7px;
+  }
+
+  .joueurs span {
+    font-size: 14px;
+    color: #776656;
+  }
+
+/* Plateau */
+app-plateau {
+  display: block;
+  width: 100%;
+}
+
+/* Informations de la partie */
+.panneau-jeu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+  .panneau-jeu h2 {
+    margin: 0;
+    font-size: 22px;
+  }
+
+  .panneau-jeu p {
+    line-height: 1.6;
+  }
+
+.temps {
+  margin: 0 0 12px;
+  font-size: 38px;
+  font-weight: bold;
+  color: #65452f;
+}
+
+.panneau-jeu button {
+  width: 100%;
+  margin-top: 7px;
+}
+
+/* Confirmation de l'abandon */
+.confirmation {
+  margin-bottom: 22px;
+  border-color: #d4a194;
+  background-color: #fff4ed;
+}
+
+  .confirmation h2 {
+    margin-top: 0;
+  }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+/* Page des règles */
+.livret {
+  max-width: 780px;
+  margin: auto;
+  line-height: 1.7;
+}
+
+  .livret h2 {
+    font-size: 30px;
+    margin-top: 0;
+  }
+
+  .livret h3 {
+    margin-top: 25px;
+    margin-bottom: 8px;
+  }
+
+  .livret p {
+    margin-top: 7px;
+  }
+
+/* Exemple de capture */
+.exemple-capture {
+  margin: 20px 0;
+  padding: 20px;
+  background-color: #f1e2cc;
+  border-radius: 10px;
+  text-align: center;
+}
+
+  .exemple-capture figcaption {
+    margin-bottom: 17px;
+    font-weight: bold;
+  }
+
+.exemple-ligne {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+}
+
+.pion-exemple,
+.case-vide {
+  display: inline-block;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+  .pion-exemple.noir {
+    background-color: #272a2a;
+    border: 2px solid #4c5151;
+  }
+
+  .pion-exemple.blanc {
+    background-color: #fff6da;
+    border: 2px solid #a98d5f;
+  }
+
+.case-vide {
+  border: 2px dashed #a98d5f;
+}
+
+/* Page de l'historique */
+.historique {
+  max-width: 780px;
+  margin: auto;
+}
+
+  .historique h2 {
+    font-size: 28px;
+  }
+
+.classement {
+  padding-left: 30px;
+}
+
+  .classement li {
+    margin-bottom: 12px;
+    padding: 15px;
+    background-color: #efe2d1;
+    border-radius: 9px;
+  }
+
+.resultat {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.duree {
+  font-weight: bold;
+  color: #65452f;
+}
+
+.vide {
+  margin: 20px 0;
+  padding: 20px;
+  background-color: #efe2d1;
+  border-radius: 9px;
+  text-align: center;
+}
+
+/* Tablettes */
+@media (max-width: 850px) {
+
+  main {
+    padding: 18px;
+  }
+
+  .jeu {
+    grid-template-columns: 1fr;
+  }
+
+  .panneau-jeu {
+    max-width: none;
+  }
+}
+
+/* Téléphones */
+@media (max-width: 650px) {
+
+  main {
+    padding: 10px;
+  }
+
+  .entete {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+    .entete h1 {
+      font-size: 30px;
+    }
+
+  nav {
+    width: 100%;
+  }
+
+  .accueil-banniere {
+    min-height: 120px;
+    padding: 24px;
+  }
+
+    .accueil-banniere h2 {
+      font-size: 29px;
+    }
+
+    .accueil-banniere p {
+      font-size: 14px;
+    }
+
+  .accueil-contenu {
+    padding: 15px;
+  }
+
+  .titre-modes {
+    font-size: 22px;
+  }
+
+  .choix-modes {
+    grid-template-columns: 1fr;
+  }
+
+  .mode-carte {
+    min-height: 110px;
+  }
+
+  .formulaire-mode {
+    padding: 17px;
+  }
+
+  .rejoindre-zone {
+    padding: 15px;
+  }
+
+  .joueurs {
+    gap: 8px;
+  }
+
+    .joueurs div {
+      padding: 10px;
+      font-size: 13px;
+    }
+
+  .panneau {
+    padding: 17px;
+  }
+
+  .temps {
+    font-size: 32px;
+  }
+}

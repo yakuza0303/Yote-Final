@@ -1,0 +1,22 @@
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# .NET
+**/bin/
+**/obj/
+
+# Angular et Node.js
+**/node_modules/
+**/.angular/
+**/dist/
+
+# Fichiers temporaires
+*.log
+*.tmp
+
+# Fichiers locaux sensibles
+.env
+.env.local

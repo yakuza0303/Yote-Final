@@ -1,0 +1,710 @@
+
+<main>
+
+  <!-- En-tête de l'application -->
+  <header class="entete">
+
+    <h1>Yoté</h1>
+
+    <nav aria-label="Navigation principale">
+
+      @if (partie(); as p) {
+
+      @if (ecran() === 'regles') {
+      <button type="button"
+              class="secondaire"
+              (click)="fermerRegles()">
+        Retour au plateau
+      </button>
+      }
+      @else {
+      <button type="button"
+              class="secondaire"
+              (click)="afficherRegles()">
+        Règles du jeu
+      </button>
+      }
+
+      <button type="button"
+              class="secondaire"
+              [disabled]="occupe()"
+              (click)="retourAccueil()">
+        Accueil
+      </button>
+
+      @if (!p.partieTerminee) {
+      <button type="button"
+              class="abandonner"
+              [disabled]="occupe()"
+              (click)="demanderSortie()">
+        Quitter la partie
+      </button>
+      }
+      }
+      @else if (ecran() === 'regles' || ecran() === 'historique') {
+      <button type="button"
+              class="secondaire"
+              [disabled]="occupe()"
+              (click)="retourAccueil()">
+        Retour à l'accueil
+      </button>
+      }
+      @else {
+      <button type="button"
+              class="secondaire"
+              (click)="afficherRegles()">
+        Règles du jeu
+      </button>
+
+      <button type="button"
+              class="secondaire"
+              [disabled]="occupe()"
+              (click)="ouvrirHistorique()">
+        Historique
+      </button>
+      }
+
+    </nav>
+
+  </header>
+
+  <!-- Confirmation de l'abandon -->
+  @if (confirmeSortie()) {
+
+  <section class="panneau confirmation">
+
+    @if (partie(); as p) {
+
+    @if (p.enAttente) {
+    <h2>Annuler l'invitation ?</h2>
+    <p>
+      La partie en attente sera annulée
+      et son lien d'invitation désactivé.
+    </p>
+    }
+    @else {
+    <h2>Abandonner la partie ?</h2>
+    <p>
+      Cette action mettra fin à la partie.
+      Ton adversaire sera déclaré gagnant.
+    </p>
+    }
+
+    <div class="actions">
+
+      <button type="button"
+              class="abandonner"
+              [disabled]="occupe()"
+              (click)="quitter()">
+        Confirmer la sortie
+      </button>
+
+      <button type="button"
+              class="secondaire"
+              [disabled]="occupe()"
+              (click)="annulerSortie()">
+        Continuer à jouer
+      </button>
+
+    </div>
+    }
+
+  </section>
+  }
+
+  <!-- Afficher les erreurs -->
+  @if (erreur()) {
+  <p class="erreur" role="alert">
+    {{ erreur() }}
+  </p>
+  }
+
+  <!-- Écran des règles -->
+  @if (ecran() === 'regles') {
+
+  <section class="panneau livret">
+
+    <h2>Règles du Yoté</h2>
+
+    <p>
+      Le Yoté est un jeu de stratégie joué à deux.
+      Chaque joueur possède 12 pions et le plateau
+      comporte 5 lignes et 6 colonnes.
+    </p>
+
+    <p>Le joueur noir commence la partie.</p>
+
+    <h3>1. Placement des pions</h3>
+
+    <p>
+      À son tour, un joueur peut placer un pion
+      de sa réserve sur n'importe quelle case
+      vide du plateau.
+    </p>
+
+    <h3>2. Déplacement des pions</h3>
+
+    <p>
+      Un pion peut se déplacer d'une seule case,
+      horizontalement ou verticalement,
+      vers une case vide.
+    </p>
+
+    <p>
+      Les déplacements en diagonale sont interdits.
+    </p>
+
+    <h3>3. Capture d'un pion adverse</h3>
+
+    <p>
+      Pour capturer un pion, le joueur doit sauter
+      par-dessus un pion adverse et atterrir
+      sur la case vide située immédiatement après.
+    </p>
+
+    <p>
+      Le saut se fait horizontalement ou verticalement.
+      La capture n'est pas obligatoire.
+    </p>
+
+    <!-- Exemple de capture -->
+    <figure class="exemple-capture">
+
+      <figcaption>
+        Exemple : le pion noir capture le pion blanc.
+      </figcaption>
+
+      <div class="exemple-ligne">
+        <span class="pion-exemple noir"></span>
+        <span class="pion-exemple blanc"></span>
+        <span class="case-vide"></span>
+      </div>
+
+      <p>Avant la capture</p>
+
+      <div class="exemple-ligne">
+        <span class="case-vide"></span>
+        <span class="case-vide"></span>
+        <span class="pion-exemple noir"></span>
+      </div>
+
+      <p>Après la capture</p>
+
+    </figure>
+
+    <h3>4. Retrait supplémentaire</h3>
+
+    <p>
+      Après une capture, le joueur doit retirer
+      un deuxième pion adverse de son choix.
+    </p>
+
+    <p>
+      Il peut choisir un pion sur le plateau
+      ou dans la réserve adverse, s'il en reste.
+    </p>
+
+    <p>
+      Une fois le retrait effectué,
+      le tour passe à l'autre joueur.
+    </p>
+
+    <h3>5. Fin de partie</h3>
+
+    <p>
+      Un joueur gagne s'il élimine tous les pions
+      adverses ou si son adversaire ne peut plus jouer.
+    </p>
+
+    <p>
+      Chaque partie dure au maximum 10 minutes.
+      À la fin du temps, le joueur qui possède
+      le plus de pions, sur le plateau et dans sa réserve,
+      remporte la partie.
+    </p>
+
+    <p>
+      Si les deux joueurs possèdent le même nombre
+      de pions, la partie se termine par un match nul.
+    </p>
+
+    <p>
+      Un match nul peut également être déclaré
+      après 40 coups consécutifs sans capture.
+    </p>
+
+  </section>
+  }
+
+  <!-- Écran de l'historique -->
+  @else if (ecran() === 'historique') {
+
+  <section class="panneau historique">
+
+    <h2>Tableau d'honneur</h2>
+
+    <p>
+      Voici les trois victoires les plus rapides
+      enregistrées dans notre jeu.
+    </p>
+
+    <p>
+      Les abandons et les matchs nuls
+      ne sont pas comptabilisés.
+    </p>
+
+    @if (bilan(); as classement) {
+
+    @if (classement.top.length === 0) {
+    <p class="vide">
+      Aucune victoire enregistrée pour le moment.
+    </p>
+    }
+    @else {
+
+    <ol class="classement">
+
+      @for (match of classement.top; track match.id) {
+
+      <li>
+        <div class="resultat">
+
+          <strong>
+            Gagnant : {{ match.gagnant }}
+          </strong>
+
+          <span>
+            {{ match.joueurNoir }}
+            contre
+            {{ match.joueurBlanc }}
+          </span>
+
+          <span class="duree">
+            Temps :
+            {{ afficherTemps(match.dureeSecondes) }}
+          </span>
+
+        </div>
+      </li>
+      }
+
+    </ol>
+    }
+    }
+    @else if (occupe()) {
+    <p>Chargement du classement...</p>
+    }
+
+    <button type="button"
+            class="secondaire"
+            [disabled]="occupe()"
+            (click)="ouvrirHistorique()">
+      Actualiser le classement
+    </button>
+
+  </section>
+  }
+
+  <!-- Écran du jeu -->
+  @else if (ecran() === 'jeu') {
+
+  @if (partie(); as p) {
+
+  <section class="jeu">
+
+    <div class="zone-plateau">
+
+      <!-- Informations des joueurs -->
+      <div class="joueurs">
+
+        <div [class.actif]="p.couleurActive === 'Noir' &&
+                                !p.partieTerminee">
+
+          <strong>
+            ⚫ {{ p.joueurNoir }}
+          </strong>
+
+          <span>
+            {{ p.pionsReserveNoir }} en réserve
+          </span>
+        </div>
+
+        <div [class.actif]="p.couleurActive === 'Blanc' &&
+                                !p.partieTerminee">
+
+          <strong>
+            ⚪ {{ p.joueurBlanc || 'En attente' }}
+          </strong>
+
+          <span>
+            {{ p.pionsReserveBlanc }} en réserve
+          </span>
+        </div>
+
+      </div>
+
+      <!-- Plateau interactif -->
+      <app-plateau [cases]="p.plateau"
+                   [active]="p.couleurActive"
+                   [selection]="selection()"
+                   [retrait]="p.retraitEnAttente"
+                   [verrouille]="bloquee(p)"
+                   (choisie)="choisir($event)">
+      </app-plateau>
+
+    </div>
+
+    <!-- Informations sur le jeu -->
+    <aside class="panneau panneau-jeu">
+
+      <h2>Temps restant</h2>
+
+      <p class="temps">
+        {{ afficherTemps(tempsAffiche()) }}
+      </p>
+
+      <!-- Partie terminée -->
+      @if (p.partieTerminee) {
+
+      <h2>Partie terminée</h2>
+
+      @if (p.gagnant === 'Noir') {
+      <p>Gagnant : {{ p.joueurNoir }}</p>
+      }
+      @else if (p.gagnant === 'Blanc') {
+      <p>Gagnant : {{ p.joueurBlanc }}</p>
+      }
+      @else {
+      <p>Match nul</p>
+      }
+
+      <p>Motif : {{ p.motifFin }}</p>
+
+      <button type="button"
+              (click)="retourAccueil()">
+        Retour à l'accueil
+      </button>
+      }
+
+      <!-- Attente d'un adversaire -->
+      @else if (p.enAttente) {
+
+      <h2>En attente d'un adversaire</h2>
+
+      <p>Code de la partie :</p>
+
+      <input type="text"
+             [value]="p.id"
+             readonly>
+
+      <button type="button"
+              (click)="copier(p.id)">
+        {{ partage() ? 'Lien copié' : 'Copier le lien' }}
+      </button>
+      }
+
+      <!-- Retrait après une capture -->
+      @else if (p.retraitEnAttente) {
+
+      <h2>{{ p.joueurActif }} joue</h2>
+
+      <p>
+        Capture réussie !
+        Retire un pion adverse sur le plateau
+        ou dans sa réserve.
+      </p>
+
+      <button type="button"
+              [disabled]="bloquee(p) ||
+                                (p.couleurActive === 'Noir' ?
+                                 p.pionsReserveBlanc :
+                                 p.pionsReserveNoir) === 0"
+              (click)="retirer()">
+        Retirer de la réserve adverse
+      </button>
+      }
+
+      <!-- Tour normal -->
+      @else {
+
+      <h2>{{ p.joueurActif }} joue</h2>
+
+      @if (bloquee(p) && !occupe()) {
+
+      @if (p.mode === 'Ordinateur') {
+      <p>L'ordinateur joue...</p>
+      }
+      @else {
+      <p>En attente du coup adverse...</p>
+      }
+      }
+      @else if (selection()) {
+      <p>
+        Choisis une case vide pour déplacer
+        le pion sélectionné ou capturer
+        un pion adverse.
+      </p>
+      }
+      @else {
+      <p>
+        Clique sur une case vide pour placer
+        un pion ou sélectionne un pion
+        pour le déplacer.
+      </p>
+      }
+
+      }
+
+    </aside>
+
+  </section>
+  }
+  }
+
+  <!-- Écran d'accueil -->
+  @else {
+
+  <div class="accueil-page">
+
+    <!-- Bannière de bienvenue -->
+    <section class="accueil-banniere">
+
+      <h2>À vous de jouer !</h2>
+
+      <p>
+        Affrontez un ami ou défiez l'ordinateur
+        dans ce jeu traditionnel d'Afrique de l'Ouest.
+      </p>
+
+    </section>
+
+    <!-- Contenu de l'accueil -->
+    <div class="accueil-contenu">
+
+      <!-- Parties à reprendre -->
+      @if (places().length > 0) {
+
+      <section class="accueil-reprises">
+
+        <h2>Reprendre une partie</h2>
+
+        <div class="reprises-liste">
+
+          @for (place of places(); track place.acces.id + '.' + place.couleur) {
+
+          <button type="button"
+                  class="carte-reprise"
+                  [disabled]="occupe()"
+                  (click)="reprendre(place)">
+            {{ place.libelle }}
+            <span>Reprendre</span>
+          </button>
+          }
+
+        </div>
+
+      </section>
+      }
+
+      <!-- Choix du mode -->
+      <h2 class="titre-modes">
+        Choisissez votre mode de jeu
+      </h2>
+
+      <div class="choix-modes">
+
+        <!-- Mode local -->
+        <button type="button"
+                class="mode-carte"
+                [class.selectionne]="modeAccueil() === 'local'"
+                [attr.aria-pressed]="modeAccueil() === 'local'"
+                (click)="modeAccueil.set(
+                            modeAccueil() === 'local' ? null : 'local'
+                        )">
+
+          <span class="mode-icone">♟</span>
+
+          <strong>Local</strong>
+
+          <small>
+            À deux sur le même écran
+          </small>
+
+        </button>
+
+        <!-- Mode ordinateur -->
+        <button type="button"
+                class="mode-carte"
+                [class.selectionne]="modeAccueil() === 'ordinateur'"
+                [attr.aria-pressed]="modeAccueil() === 'ordinateur'"
+                (click)="modeAccueil.set(
+                            modeAccueil() === 'ordinateur' ? null : 'ordinateur'
+                        )">
+
+          <span class="mode-icone">⚙</span>
+
+          <strong>Ordinateur</strong>
+
+          <small>Défiez notre IA</small>
+
+        </button>
+
+        <!-- Mode en ligne -->
+        <button type="button"
+                class="mode-carte"
+                [class.selectionne]="modeAccueil() === 'enligne'"
+                [attr.aria-pressed]="modeAccueil() === 'enligne'"
+                (click)="modeAccueil.set(
+                            modeAccueil() === 'enligne' ? null : 'enligne'
+                        )">
+
+          <span class="mode-icone">◎</span>
+
+          <strong>En ligne</strong>
+
+          <small>Invitez un ami</small>
+
+        </button>
+
+      </div>
+
+      <!-- Formulaire local -->
+      @if (modeAccueil() === 'local') {
+
+      <section class="formulaire-mode">
+
+        <h3>Nouvelle partie locale</h3>
+
+        <label for="nomNoir">Joueur noir</label>
+        <input id="nomNoir"
+               #nomNoir
+               maxlength="40"
+               placeholder="Entrez votre nom">
+
+        <label for="nomBlanc">Joueur blanc</label>
+        <input id="nomBlanc"
+               #nomBlanc
+               maxlength="40"
+               placeholder="Entrez votre nom">
+
+        <button type="button"
+                [disabled]="occupe()"
+                (click)="creer(
+                                nomNoir.value,
+                                nomBlanc.value
+                            )">
+          Commencer la partie
+        </button>
+
+      </section>
+      }
+
+      <!-- Formulaire ordinateur -->
+      @if (modeAccueil() === 'ordinateur') {
+
+      <section class="formulaire-mode">
+
+        <h3>Jouer contre l'ordinateur</h3>
+
+        <label for="nomHumain">Votre nom</label>
+        <input id="nomHumain"
+               #nomHumain
+               maxlength="40"
+               value="Joueur">
+
+        <button type="button"
+                [disabled]="occupe()"
+                (click)="creerContreOrdinateur(
+                                nomHumain.value
+                            )">
+          Défier l'ordinateur
+        </button>
+
+      </section>
+      }
+
+      <!-- Formulaire de création en ligne -->
+      @if (modeAccueil() === 'enligne') {
+
+      <section class="formulaire-mode">
+
+        <h3>Créer une partie en ligne</h3>
+
+        <label for="nomCreateur">Votre nom</label>
+        <input id="nomCreateur"
+               #nomCreateur
+               maxlength="40"
+               placeholder="Entrez votre nom">
+
+        <button type="button"
+                [disabled]="occupe()"
+                (click)="creerEnLigne(
+                                nomCreateur.value
+                            )">
+          Créer une partie
+        </button>
+
+      </section>
+      }
+
+      <!-- Rejoindre une partie -->
+      <section class="rejoindre-zone">
+
+        <button type="button"
+                class="rejoindre-entete"
+                [attr.aria-expanded]="modeAccueil() === 'rejoindre'"
+                (click)="modeAccueil.set(
+                            modeAccueil() === 'rejoindre' ?
+                            null : 'rejoindre'
+                        )">
+
+          <strong>
+            🔗 Rejoindre une partie
+          </strong>
+
+          <span>
+            Entrez le code envoyé par votre adversaire.
+          </span>
+
+        </button>
+
+        @if (modeAccueil() === 'rejoindre') {
+
+        <div class="formulaire-rejoindre">
+
+          <label for="codePartie">
+            Code de la partie
+          </label>
+
+          <input id="codePartie"
+                 #codePartie
+                 [value]="codeInitial"
+                 placeholder="Code d'invitation">
+
+          <label for="nomInvite">Votre nom</label>
+
+          <input id="nomInvite"
+                 #nomInvite
+                 maxlength="40"
+                 placeholder="Votre nom">
+
+          <button type="button"
+                  [disabled]="occupe()"
+                  (click)="rejoindreEnLigne(
+                                    codePartie.value,
+                                    nomInvite.value
+                                )">
+            Rejoindre la partie
+          </button>
+
+        </div>
+        }
+
+      </section>
+
+    </div>
+
+  </div>
+  }
+
+</main>

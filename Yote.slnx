@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Yote.Api/Yote.Api.csproj" Id="9eeeb6b3-3528-4859-8ea7-9f8d1291500e" />
+  <Project Path="Yote.Moteur/Yote.Moteur.csproj" />
+  <Project Path="Yote.Tests/Yote.Tests.csproj" />
+</Solution>

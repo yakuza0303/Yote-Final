@@ -1,0 +1,133 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+
+@adresse = https://localhost:7189
+
+### Créer une partie
+POST {{adresse}}/api/parties
+Content-Type: application/json
+
+{
+    "nomJoueurNoir": "Ali",
+    "nomJoueurBlanc": "Moussa"
+}
+
+
+### Récupérer une partie 
+//remplacer ID par celui retourne par le POST
+GET {{adresse}}/api/parties/d7cd23e7-6fc0-457f-ac63-fda7b6846ee4
+
+### Jouer un coup
+POST {{adresse}}/api/parties/f058f73c-4cb4-4881-83d3-db178ad9215e/coups
+Content-Type: application/json
+
+{
+    "type": "Placement",
+    "depart": null,
+    "arrivee": {
+        "ligne": 0,
+        "colonne": 0
+    }
+}
+
+
+### Tester un placement interdit
+POST {{adresse}}/api/parties/f058f73c-4cb4-4881-83d3-db178ad9215e/coups
+Content-Type: application/json
+
+{
+    "type": "Placement",
+    "depart": null,
+    "arrivee": {
+        "ligne": 0,
+        "colonne": 0
+    }
+}
+
+### Test capture 
+// Placement noir
+POST {{adresse}}/api/parties/8b10fcdd-0a8c-497f-87e3-5a68cfcfb1d8/coups
+Content-Type: application/json
+
+{
+    "type": "Placement",
+    "depart": null,
+    "arrivee": {
+        "ligne": 2,
+        "colonne": 1
+    }
+}
+
+
+### Placement blanc
+POST {{adresse}}/api/parties/8b10fcdd-0a8c-497f-87e3-5a68cfcfb1d8/coups
+Content-Type: application/json
+
+{
+    "type": "Placement",
+    "depart": null,
+    "arrivee": {
+        "ligne": 2,
+        "colonne": 2
+    }
+}
+
+
+### Capture noire
+POST {{adresse}}/api/parties/8b10fcdd-0a8c-497f-87e3-5a68cfcfb1d8/coups
+Content-Type: application/json
+
+{
+    "type": "Capture",
+    "depart": {
+        "ligne": 2,
+        "colonne": 1
+    },
+    "arrivee": {
+        "ligne": 2,
+        "colonne": 3
+    }
+}
+
+
+### Retrait supplémentaire
+POST {{adresse}}/api/parties/8b10fcdd-0a8c-497f-87e3-5a68cfcfb1d8/retraits
+Content-Type: application/json
+
+{
+    "type": "Reserve"
+}
+
+###
+///// Test 3 modes de jeu
+
+
+/// Créer une partie locale
+POST {{adresse}}/api/parties
+Content-Type: application/json
+
+{
+    "nomJoueurNoir": "Ali",
+    "nomJoueurBlanc": "Moussa",
+    "mode": "Locale"
+}
+
+### Créer une partie contre l'ordinateur
+POST {{adresse}}/api/parties
+Content-Type: application/json
+
+{
+    "nomJoueurNoir": "Ali",
+    "mode": "Ordinateur"
+}
+
+### Créer une partie en ligne
+POST {{adresse}}/api/parties
+Content-Type: application/json
+
+{
+    "nomJoueurNoir": "Ali",
+    "mode": "EnLigne"
+}
+
+
+

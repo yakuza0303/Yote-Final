@@ -1,0 +1,30 @@
+
+<div class="plateau" aria-label="Plateau de Yoté">
+
+  @for (ligne of cases(); track $index; let i = $index) {
+
+  @for (pion of ligne; track $index; let j = $index) {
+
+  @let aide = indication(i, j);
+
+  <button type="button"
+          class="case"
+          [disabled]="verrouille()"
+          [class.modifiee]="estMarquee(i, j)"
+          [attr.data-aide]="aide"
+          [attr.aria-pressed]="selection()?.ligne === i && selection()?.colonne === j"
+          [attr.aria-label]="'Ligne ' + (i + 1) + ', colonne ' + (j + 1)"
+          (click)="choisie.emit({ ligne: i, colonne: j })">
+
+    @if (pion != null) {
+    <span class="pion"
+          [class.noir]="pion === 'Noir'">
+    </span>
+    }
+
+  </button>
+  }
+
+  }
+
+</div>
